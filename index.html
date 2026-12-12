@@ -2276,7 +2276,7 @@
         <!-- 文字层：inner 的兄弟，钉死在展开后的最终位置、全程不移动；
              用 clip-path 剪切蒙版，只在 inner 面板区域内显示 -->
         <div class="corner-card-content">
-            <div class="corner-card-title"><span></span></div>
+            <div class="corner-card-title" role="button" tabindex="0" aria-pressed="false" aria-label="隐藏或显示页面元素"><span></span></div>
             <div class="corner-card-divider"></div>
             <a class="corner-card-body" href="#" target="_blank" rel="noopener"></a>
             <div class="corner-card-credit"></div>
@@ -2325,6 +2325,46 @@
         var H = Math.max(180, Math.ceil(content.getBoundingClientRect().height));
         content.style.height = H + 'px';
         outer.style.setProperty('--h', H + 'px');
+    })();
+    </script>
+
+    <!-- 纯壁纸模式：点击右下角卡片标题，隐藏 / 恢复页面所有界面 -->
+    <script>
+    (function() {
+        var title = document.querySelector('#corner-card .corner-card-title');
+        if (!title) return;
+        var root = document.documentElement;
+
+        function closePlaylistForWallpaper() {
+            var panel = document.getElementById('bgm-playlist-panel');
+            if (!panel || !panel.classList.contains('open')) return;
+            panel.classList.remove('open');
+            setTimeout(function() {
+                if (!panel.classList.contains('open')) panel.style.display = 'none';
+            }, 170);
+        }
+
+        function toggleWallpaperMode() {
+            var hidden = root.classList.toggle('wallpaper-mode');
+            title.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+            title.setAttribute('aria-label', hidden ? '显示页面元素' : '隐藏页面元素');
+            if (hidden) closePlaylistForWallpaper();
+        }
+
+        title.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleWallpaperMode();
+            // 鼠标点击后主动失焦，避免 :focus 让卡片一直展开
+            if (e.detail > 0) title.blur();
+        });
+
+        title.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+                e.preventDefault();
+                toggleWallpaperMode();
+            }
+        });
     })();
     </script>
 

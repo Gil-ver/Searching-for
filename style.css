@@ -1479,7 +1479,9 @@ img {
 .corner-card-outer .corner-card-inner:hover,
 .corner-card-outer .corner-card-inner:focus,
 .corner-card-outer .corner-card-inner:focus-within,
-.corner-card-outer:has(.corner-card-body:hover) .corner-card-inner {
+.corner-card-outer:has(.corner-card-body:hover) .corner-card-inner,
+.corner-card-outer:has(.corner-card-title:hover) .corner-card-inner,
+.corner-card-outer:has(.corner-card-title:focus-visible) .corner-card-inner {
     opacity: .9;
     left: -120px;
     width: 300px;
@@ -1516,6 +1518,17 @@ img {
     font-size: 18px;
     font-weight: 300;
     line-height: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    border-radius: 2px;
+}
+.corner-card-title:hover > span,
+.corner-card-title:focus-visible > span {
+    text-decoration: underline;
+}
+.corner-card-title:focus-visible {
+    outline: 1px solid #ddd;
+    outline-offset: 4px;
 }
 
 /* 分隔线：252×1，颜色与标题/正文一致（#ddd），上下各 12px */
@@ -1577,7 +1590,9 @@ img {
 .corner-card-outer:has(.corner-card-inner:hover) .corner-card-content,
 .corner-card-outer:has(.corner-card-inner:focus) .corner-card-content,
 .corner-card-outer:has(.corner-card-inner:focus-within) .corner-card-content,
-.corner-card-outer:has(.corner-card-body:hover) .corner-card-content {
+.corner-card-outer:has(.corner-card-body:hover) .corner-card-content,
+.corner-card-outer:has(.corner-card-title:hover) .corner-card-content,
+.corner-card-outer:has(.corner-card-title:focus-visible) .corner-card-content {
     opacity: 1;
     clip-path: inset(0);
     transition: clip-path .45s ease, opacity .36s ease .18s;
@@ -1611,4 +1626,25 @@ img {
     visibility: hidden;
     pointer-events: none;
     transition: none;
+}
+
+/* ============================================================
+   纯壁纸模式：隐藏除右下角 S 卡片外的全部界面
+   ============================================================ */
+#wrapper {
+    transition: opacity .32s ease, visibility .32s ease;
+}
+.wallpaper-mode #visualizer {
+    transition: opacity .25s ease, visibility .25s ease;
+}
+.wallpaper-mode #bgm-playlist-panel {
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+.wallpaper-mode #wrapper,
+.wallpaper-mode #visualizer,
+.wallpaper-mode #bgm-playlist-panel {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
 }
